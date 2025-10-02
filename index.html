@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PCAP Visualizer & Timeline</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="brand">PCAP Visualizer</div>
+    <div class="nav-right">
+      <button id="sampleBtn" class="btn">Load Sample</button>
+      <a class="btn" href="#" id="resetBtn">Reset</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card dropzone" id="dropzone">
+      <div>
+        <h2>Drop a <code>.pcap</code> file or click to select</h2>
+        <p class="muted">Classic libpcap, LinkType: Ethernet (DLT=1). IPv4 flows parsed.</p>
+        <input type="file" id="fileInput" accept=".pcap" hidden />
+        <button class="btn btn-accent" id="chooseBtn">Choose File</button>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Overview</h3>
+        <div class="kpis">
+          <div class="kpi"><span id="kPackets">0</span><label>Packets</label></div>
+          <div class="kpi"><span id="kFlows">0</span><label>Flows</label></div>
+          <div class="kpi"><span id="kBytes">0</span><label>Total Bytes</label></div>
+          <div class="kpi"><span id="kDuration">0s</span><label>Duration</label></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Timeline (packets/sec)</h3>
+        <canvas id="timelineChart" height="120"></canvas>
+      </div>
+
+      <div class="card">
+        <h3>Top Flows</h3>
+        <div class="table-wrap">
+          <table id="flowsTable">
+            <thead>
+              <tr><th>#</th><th>Flow</th><th>Proto</th><th>Packets</th><th>Bytes</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Protocol Breakdown</h3>
+        <canvas id="protoChart" height="140"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Pure client-side • HTML/CSS/JS • WebCrypto-free parsing • Chart.js visuals</footer>
+</body>
+</html>
